@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Menu — EMBER Craft Kitchen</title>
+  <meta name="description" content="Explore EMBER's full menu of artisan burgers, craft sides, and signature drinks."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">EMBER</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Reserve</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-label">Craft Kitchen</span>
+      <h1>The <em>Menu</em></h1>
+      <p>Every item crafted by hand. Every bite unforgettable.</p>
+    </div>
+  </div>
+
+  <section class="menu-section">
+    <div class="container">
+      <div class="menu-filter">
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="burgers">Burgers</button>
+        <button class="filter-btn" data-cat="sides">Sides</button>
+        <button class="filter-btn" data-cat="drinks">Drinks</button>
+        <button class="filter-btn" data-cat="desserts">Desserts</button>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item" data-cat="burgers">
+          <div class="menu-item-icon">🍔</div>
+          <div class="menu-item-info">
+            <h3>The Ember Classic</h3>
+            <p>Double smash patty, aged cheddar, ember sauce, crispy onions, brioche bun</p>
+          </div>
+          <div class="menu-item-price">$14.90</div>
+        </div>
+        <div class="menu-item" data-cat="burgers">
+          <div class="menu-item-icon">🔥</div>
+          <div class="menu-item-info">
+            <h3>The Inferno</h3>
+            <p>Wagyu beef, ghost pepper jam, smoked gouda, pickled jalapeños, brioche</p>
+          </div>
+          <div class="menu-item-price">$19.90</div>
+        </div>
+        <div class="menu-item" data-cat="burgers">
+          <div class="menu-item-icon">🥑</div>
+          <div class="menu-item-info">
+            <h3>Garden Blaze</h3>
+            <p>Plant-based patty, avocado cream, charred tomato, micro herbs, whole grain bun</p>
+          </div>
+          <div class="menu-item-price">$13.50</div>
+        </div>
+        <div class="menu-item" data-cat="burgers">
+          <div class="menu-item-icon">🧀</div>
+          <div class="menu-item-info">
+            <h3>Triple Cheese Melt</h3>
+            <p>Beef patty, triple cheese blend, caramelised onions, truffle aioli</p>
+          </div>
+          <div class="menu-item-price">$16.50</div>
+        </div>
+        <div class="menu-item" data-cat="burgers">
+          <div class="menu-item-icon">🐔</div>
+          <div class="menu-item-info">
+            <h3>Crispy Bird</h3>
+            <p>Buttermilk fried chicken, slaw, sriracha honey, dill pickles, potato bun</p>
+          </div>
+          <div class="menu-item-price">$15.90</div>
+        </div>
+        <div class="menu-item" data-cat="burgers">
+          <div class="menu-item-icon">🌶️</div>
+          <div class="menu-item-info">
+            <h3>Smoke & Mirrors</h3>
+            <p>Brisket smash, smoked bbq sauce, crispy bacon, fried egg, cheddar</p>
+          </div>
+          <div class="menu-item-price">$18.50</div>
+        </div>
+        <div class="menu-item" data-cat="sides">
+          <div class="menu-item-icon">🍟</div>
+          <div class="menu-item-info">
+            <h3>Ember Fries</h3>
+            <p>Seasoned with house spice blend, served with ember aioli</p>
+          </div>
+          <div class="menu-item-price">$6.50</div>
+        </div>
+        <div class="menu-item" data-cat="sides">
+          <div class="menu-item-icon">🧅</div>
+          <div class="menu-item-info">
+            <h3>Smoked Onion Rings</h3>
+            <p>Beer-battered, smoked paprika, chipotle dip</p>
+          </div>
+          <div class="menu-item-price">$7.50</div>
+        </div>
+        <div class="menu-item" data-cat="sides">
+          <div class="menu-item-icon">🥗</div>
+          <div class="menu-item-info">
+            <h3>Charred Caesar</h3>
+            <p>Charred romaine, anchovy croutons, aged parmesan, ember dressing</p>
+          </div>
+          <div class="menu-item-price">$9.90</div>
+        </div>
+        <div class="menu-item" data-cat="drinks">
+          <div class="menu-item-icon">🥤</div>
+          <div class="menu-item-info">
+            <h3>Ember Lemonade</h3>
+            <p>House-pressed lemon, hibiscus syrup, sparkling water</p>
+          </div>
+          <div class="menu-item-price">$5.50</div>
+        </div>
+        <div class="menu-item" data-cat="drinks">
+          <div class="menu-item-icon">🍺</div>
+          <div class="menu-item-info">
+            <h3>Craft Ale Selection</h3>
+            <p>Rotating local craft beers on tap — ask your server</p>
+          </div>
+          <div class="menu-item-price">$8.00</div>
+        </div>
+        <div class="menu-item" data-cat="desserts">
+          <div class="menu-item-icon">🍦</div>
+          <div class="menu-item-info">
+            <h3>Salted Caramel Shake</h3>
+            <p>Thick-blend ice cream shake, sea salt caramel, whipped cream</p>
+          </div>
+          <div class="menu-item-price">$8.90</div>
+        </div>
+        <div class="menu-item" data-cat="desserts">
+          <div class="menu-item-icon">🍫</div>
+          <div class="menu-item-info">
+            <h3>Molten Lava Brownie</h3>
+            <p>Warm dark chocolate brownie, vanilla bean ice cream, ember caramel</p>
+          </div>
+          <div class="menu-item-price">$9.50</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 EMBER Craft Kitchen. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Gallery — EMBER Craft Kitchen</title>
+  <meta name="description" content="A visual journey through EMBER's artisan burgers, kitchen craft, and vibrant dining experience."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .g-item {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: #1a0005;
+      transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s;
+    }
+    .g-item:hover { transform: scale(1.03); box-shadow: 0 20px 60px rgba(192,24,42,0.3); }
+    .g-item.tall { grid-row: span 2; }
+    .g-item.wide { grid-column: span 2; }
+    .g-inner {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+    .g-item.tall .g-inner { aspect-ratio: unset; height: 100%; min-height: 340px; }
+    .g-item.wide .g-inner { aspect-ratio: 2/1; }
+    .g-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,0,3,0.9) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .g-item:hover .g-overlay { opacity: 1; }
+    .g-overlay p { font-size: 0.85rem; color: #fff; font-weight: 500; letter-spacing: 0.05em; }
+    /* colour strips per item */
+    .g-c1 { background: linear-gradient(135deg, #c0182a 0%, #4a0010 100%); }
+    .g-c2 { background: linear-gradient(135deg, #8b0f1c 0%, #2a0008 100%); }
+    .g-c3 { background: linear-gradient(135deg, #6b1010 0%, #1a0005 100%); }
+    .g-c4 { background: linear-gradient(135deg, #4a0010 0%, #0d0003 100%); }
+    .g-c5 { background: linear-gradient(135deg, #c0182a 0%, #8b0f1c 100%); }
+    .g-c6 { background: linear-gradient(135deg, #2d0008 0%, #6b1010 100%); }
+    .g-c7 { background: linear-gradient(135deg, #8b0f1c 0%, #c0182a 100%); }
+    .g-c8 { background: linear-gradient(135deg, #1a0005 0%, #4a0010 100%); }
+    .g-c9 { background: linear-gradient(135deg, #6b1010 0%, #c0182a 100%); }
+    /* lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox-content { text-align: center; }
+    .lightbox-emoji { font-size: 10rem; }
+    .lightbox-caption { color: #fff; margin-top: 16px; font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+    .lightbox-close { position: absolute; top: 24px; right: 32px; color: #fff; font-size: 2rem; cursor: pointer; background: none; border: none; line-height: 1; }
+    @media(max-width: 768px) {
+      .gallery-masonry { grid-template-columns: repeat(2,1fr); }
+      .g-item.wide { grid-column: span 1; }
+      .g-item.wide .g-inner { aspect-ratio: 1; }
+    }
+    @media(max-width: 480px) {
+      .gallery-masonry { grid-template-columns: 1fr; }
+      .g-item.tall { grid-row: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">EMBER</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Reserve</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-label">Visual Journey</span>
+      <h1>The <em>Gallery</em></h1>
+      <p>Every frame tells a story of craft, fire, and flavour.</p>
+    </div>
+  </div>
+
+  <section class="gallery-section">
+    <div class="container">
+      <div class="gallery-masonry">
+        <div class="g-item tall" data-caption="The Ember Classic" data-emoji="🍔">
+          <div class="g-inner g-c1">🍔</div>
+          <div class="g-overlay"><p>The Ember Classic</p></div>
+        </div>
+        <div class="g-item" data-caption="Ghost Pepper Inferno" data-emoji="🔥">
+          <div class="g-inner g-c2">🔥</div>
+          <div class="g-overlay"><p>Ghost Pepper Inferno</p></div>
+        </div>
+        <div class="g-item" data-caption="Fresh Daily Produce" data-emoji="🥬">
+          <div class="g-inner g-c3">🥬</div>
+          <div class="g-overlay"><p>Fresh Daily Produce</p></div>
+        </div>
+        <div class="g-item wide" data-caption="The Kitchen in Full Swing" data-emoji="👨‍🍳">
+          <div class="g-inner g-c4">👨‍🍳</div>
+          <div class="g-overlay"><p>The Kitchen in Full Swing</p></div>
+        </div>
+        <div class="g-item" data-caption="Garden Blaze — Plant Based" data-emoji="🥑">
+          <div class="g-inner g-c5">🥑</div>
+          <div class="g-overlay"><p>Garden Blaze</p></div>
+        </div>
+        <div class="g-item" data-caption="Crispy Bird" data-emoji="🐔">
+          <div class="g-inner g-c6">🐔</div>
+          <div class="g-overlay"><p>Crispy Bird</p></div>
+        </div>
+        <div class="g-item tall" data-caption="Smoke & Mirrors Brisket" data-emoji="🌶️">
+          <div class="g-inner g-c7">🌶️</div>
+          <div class="g-overlay"><p>Smoke & Mirrors</p></div>
+        </div>
+        <div class="g-item" data-caption="Ember Fries with House Aioli" data-emoji="🍟">
+          <div class="g-inner g-c8">🍟</div>
+          <div class="g-overlay"><p>Ember Fries</p></div>
+        </div>
+        <div class="g-item" data-caption="Molten Lava Brownie" data-emoji="🍫">
+          <div class="g-inner g-c9">🍫</div>
+          <div class="g-overlay"><p>Molten Lava Brownie</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <div class="lightbox-content">
+      <div class="lightbox-emoji" id="lightboxEmoji">🍔</div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom"><p>© 2026 EMBER Craft Kitchen. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbEmoji = document.getElementById('lightboxEmoji');
+    const lbCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('.g-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lbEmoji.textContent = item.dataset.emoji;
+        lbCaption.textContent = item.dataset.caption;
+        lightbox.classList.add('open');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+  </script>
+</body>
+</html>
