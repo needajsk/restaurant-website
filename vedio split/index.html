@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>EMBER — Artisan Burgers & Craft Kitchen</title>
+  <meta name="description" content="EMBER — Scroll to witness the art of the perfect burger. Premium craft kitchen."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/landing.css"/>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">EMBER</div>
+    <div class="loader-ring-wrap">
+      <svg class="loader-ring" viewBox="0 0 80 80">
+        <circle class="ring-track" cx="40" cy="40" r="34"/>
+        <circle class="ring-fill" cx="40" cy="40" r="34" id="loaderRing"/>
+      </svg>
+      <span class="loader-pct" id="loaderPct">0%</span>
+    </div>
+    <p class="loader-label">Crafting your experience</p>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">EMBER</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="menu.html" class="nav-cta">Order Now</a>
+    </div>
+  </nav>
+
+  <!-- SCROLL ANIMATION SECTION -->
+  <section class="seq-section" id="seqSection">
+    <div class="seq-sticky" id="seqSticky">
+      <canvas id="seqCanvas"></canvas>
+
+      <!-- Phase 1: Hero (visible at top) -->
+      <div class="phase phase-1" id="phase1">
+        <div class="ph1-eyebrow">
+          <span>C R A F T E D</span><span class="dot">·</span>
+          <span class="gold">W I T H</span><span class="dot">·</span>
+          <span>F I R E</span>
+        </div>
+        <h1 class="ph1-title">The Art of the<br/><em>Perfect Burger</em></h1>
+        <p class="ph1-sub">Scroll to witness perfection disassemble</p>
+        <div class="scroll-hint">
+          <div class="scroll-hint-line"></div>
+          <span>SCROLL</span>
+        </div>
+      </div>
+
+      <!-- Phase 2: Mid explode callout -->
+      <div class="phase phase-2" id="phase2">
+        <div class="ph2-word">EVERY</div>
+        <div class="ph2-word gold">LAYER</div>
+        <div class="ph2-word">MATTERS</div>
+      </div>
+
+      <!-- Phase 3: Reassembled -->
+      <div class="phase phase-3" id="phase3">
+        <div class="ph3-badge">PERFECTION RESTORED</div>
+        <h2 class="ph3-title">Ready to <em>taste</em> it?</h2>
+        <a href="menu.html" class="btn-ember">View Full Menu</a>
+      </div>
+
+      <div class="frame-counter" id="frameCounter">1 / 80</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-inner" id="progressBar"></div></div>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="land-statement reveal-section">
+    <div class="lc">
+      <div class="ls-grid">
+        <div class="ls-left">
+          <span class="eyebrow-tag">Our Philosophy</span>
+          <h2>We don't make fast food.<br/>We make <em>memories.</em></h2>
+        </div>
+        <div class="ls-right">
+          <p>At EMBER, every burger begins as a vision — layers of premium ingredients stacked with intention. We source locally, cook with passion, and serve with pride.</p>
+          <p>From our single-origin wagyu beef to hand-pressed brioche buns baked fresh each morning, nothing passes without earning its place.</p>
+          <a href="about.html" class="btn-ghost">Our Story →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <section class="land-features reveal-section">
+    <div class="lc">
+      <div class="lf-header">
+        <span class="eyebrow-tag">Signature Series</span>
+        <h2>Our Most <em>Obsessed-Over</em> Burgers</h2>
+      </div>
+      <div class="lf-grid">
+        <div class="lf-card reveal-card">
+          <div class="lf-card-glow"></div>
+          <span class="lf-card-icon">🍔</span>
+          <div class="lf-card-badge">BESTSELLER</div>
+          <h3>The Ember Classic</h3>
+          <p>Double smash patty · aged cheddar · ember sauce · crispy onions</p>
+          <div class="lf-card-price">$14.90</div>
+          <a href="menu.html" class="lf-card-btn">Order</a>
+        </div>
+        <div class="lf-card reveal-card" style="--delay:.12s">
+          <div class="lf-card-glow" style="--gc:rgba(232,184,109,.15)"></div>
+          <span class="lf-card-icon">🔥</span>
+          <div class="lf-card-badge new">NEW</div>
+          <h3>The Inferno</h3>
+          <p>Wagyu beef · ghost pepper jam · smoked gouda · pickled jalapeños</p>
+          <div class="lf-card-price">$19.90</div>
+          <a href="menu.html" class="lf-card-btn">Order</a>
+        </div>
+        <div class="lf-card reveal-card" style="--delay:.24s">
+          <div class="lf-card-glow" style="--gc:rgba(80,160,80,.1)"></div>
+          <span class="lf-card-icon">🥑</span>
+          <h3>Garden Blaze</h3>
+          <p>Plant-based patty · avocado cream · charred tomato · micro herbs</p>
+          <div class="lf-card-price">$13.50</div>
+          <a href="menu.html" class="lf-card-btn">Order</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="land-stats reveal-section">
+    <div class="lc">
+      <div class="stats-row">
+        <div class="stat-item"><span class="stat-n" data-target="12">0</span><span class="stat-u">+</span><span class="stat-l">Years of Craft</span></div>
+        <div class="stat-div"></div>
+        <div class="stat-item"><span class="stat-n" data-target="48">0</span><span class="stat-u"></span><span class="stat-l">Signature Recipes</span></div>
+        <div class="stat-div"></div>
+        <div class="stat-item"><span class="stat-n" data-target="200">0</span><span class="stat-u">K+</span><span class="stat-l">Happy Guests</span></div>
+        <div class="stat-div"></div>
+        <div class="stat-item"><span class="stat-n" data-target="100">0</span><span class="stat-u">%</span><span class="stat-l">Fresh Daily</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="land-cta reveal-section">
+    <div class="lc">
+      <span class="eyebrow-tag">Ready?</span>
+      <h2>Come eat something <em>unforgettable.</em></h2>
+      <div class="lcta-btns">
+        <a href="menu.html" class="btn-ember">View Full Menu</a>
+        <a href="contact.html" class="btn-ghost">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="lc">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">EMBER</div>
+          <p>Artisan burgers crafted with fire, passion, and the finest ingredients.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">IG</a>
+            <a href="#" class="social-link">TK</a>
+            <a href="#" class="social-link">FB</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Hours</h4><ul><li>Mon–Thu · 11am–10pm</li><li>Fri–Sat · 11am–12am</li><li>Sunday · 12pm–9pm</li></ul></div>
+        <div class="footer-col"><h4>Find Us</h4><ul><li>42 Flame Street</li><li>Downtown District</li><li>+1 (555) 867-5309</li><li>hello@emberburger.com</li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 EMBER Craft Kitchen · All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/scroll-animation.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
